@@ -1,4 +1,155 @@
-<div class="page">
+<!DOCTYPE html>
+<html
+  lang="es"
+  data-scroll="0"
+  style="
+    scrollbar-color: rgb(64, 64, 64) rgb(196, 196, 196);
+    scrollbar-width: thin;
+  "
+>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Minha Página</title>
+
+    <style>
+        /* Configurações globais */
+
+        *,
+        ::after,
+        ::before {
+            box-sizing: border-box;
+        }
+
+        html {
+            font-family: sans-serif;
+            line-height: 1.15;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Variáveis CSS */
+
+        :root {
+            --blue: #007bff;
+            --indigo: #6610f2;
+            --purple: #6f42c1;
+            --pink: #e83e8c;
+            --red: #dc3545;
+            --orange: #fd7e14;
+            --yellow: #ffc107;
+            --green: #28a745;
+            --teal: #20c997;
+            --cyan: #17a2b8;
+            --white: #fff;
+            --gray: #6c757d;
+            --gray-dark: #343a40;
+
+            --primary: #007bff;
+            --secondary: #6c757d;
+            --success: #28a745;
+            --info: #17a2b8;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #343a40;
+
+            /* Breakpoints */
+
+            --breakpoint-xs: 0;
+            --breakpoint-sm: 576px;
+            --breakpoint-md: 768px;
+            --breakpoint-lg: 992px;
+            --breakpoint-xl: 1200px;
+
+            /* Fontes */
+
+            --font-family-sans-serif:
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Roboto,
+                "Helvetica Neue",
+                Arial,
+                "Noto Sans",
+                sans-serif,
+                "Apple Color Emoji",
+                "Segoe UI Emoji",
+                "Segoe UI Symbol",
+                "Noto Color Emoji";
+
+            --font-family-monospace:
+                SFMono-Regular,
+                Menlo,
+                Monaco,
+                Consolas,
+                "Liberation Mono",
+                "Courier New",
+                monospace;
+        }
+
+
+        /* Estilos principais da galeria */
+        :root { color-scheme: light; --bg:#f3f5f9; --surface:#ffffff; --text:#252a34; --muted:#778092; --accent:#6c63ff; --line:#e5e8ef; }
+        body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font-family-sans-serif); transition:background .25s,color .25s; }
+        body.dark-mode { color-scheme:dark; --bg:#151821; --surface:#202633; --text:#f1f3f8; --muted:#aab2c0; --line:#343c4b; }
+        button,input { font:inherit; }
+        .page { width:min(1180px, calc(100% - 32px)); margin:28px auto; }
+        .topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 22px; background:var(--surface); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 28px #0000000a; }
+        .brand { font-size:25px; font-weight:800; letter-spacing:.04em; }
+        .theme-toggle { cursor:pointer; }
+        .switch { position:relative; display:inline-flex; align-items:center; width:58px; height:30px; }
+        .switch input { position:absolute; opacity:0; width:1px; height:1px; }
+        .track { position:absolute; inset:0; border-radius:30px; background:#cbd1dc; transition:.2s; }
+        .knob { position:absolute; left:4px; top:4px; width:22px; height:22px; display:grid; place-items:center; border-radius:50%; background:white; box-shadow:0 1px 5px #0003; transition:.2s; }
+        .knob svg { width:15px; height:15px; fill:none; stroke:#596273; stroke-width:1.7; stroke-linecap:round; }
+        .switch input:checked ~ .track { background:var(--accent); }
+        .switch input:checked ~ .knob { transform:translateX(28px); }
+        .player-wrap { display:flex; justify-content:center; margin:16px 0 0; }
+        .music-player { width:min(520px,100%); display:flex; align-items:center; gap:13px; padding:12px 16px; background:var(--surface); border:1px solid var(--line); border-radius:15px; box-shadow:0 8px 24px #0000000a; }
+        .disc { width:38px; height:38px; flex:none; display:grid; place-items:center; border-radius:50%; color:white; background:var(--accent); }
+        .disc svg { width:20px; height:20px; fill:currentColor; }
+        .player-meta { min-width:0; flex:1; display:grid; gap:3px; }
+        .np { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.12em; }
+        .song { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:13px; font-weight:700; }
+        .play-btn { width:36px; height:36px; display:grid; place-items:center; border:0; border-radius:50%; color:white; background:var(--accent); cursor:pointer; }
+        .play-btn svg { width:19px; height:19px; fill:currentColor; }
+        .ico-pause { display:none; }
+        .music-player.is-playing .ico-play { display:none; }
+        .music-player.is-playing .ico-pause { display:block; }
+        .eq { height:22px; display:flex; align-items:center; gap:3px; }
+        .eq span { width:3px; height:7px; border-radius:3px; background:var(--accent); }
+        .is-playing .eq span { animation:eq .65s ease-in-out infinite alternate; }
+        .eq span:nth-child(2) { animation-delay:.15s; }.eq span:nth-child(3) { animation-delay:.3s; }.eq span:nth-child(4) { animation-delay:.45s; }
+        @keyframes eq { to { height:20px; } }
+        .vol { width:75px; accent-color:var(--accent); }
+        .tabs { display:flex; gap:8px; overflow-x:auto; padding:14px 2px; margin:12px 0; scrollbar-width:thin; }
+        .tab { flex:0 0 auto; padding:10px 15px; border:1px solid var(--line); border-radius:10px; color:var(--muted); background:var(--surface); cursor:pointer; font-size:13px; font-weight:650; transition:.2s; }
+        .tab:hover,.tab[aria-selected="true"] { color:white; background:var(--accent); border-color:var(--accent); }
+        .panel { padding:18px; background:var(--surface); border:1px solid var(--line); border-radius:16px; }
+        .panel[hidden] { display:none !important; }
+        .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(125px,1fr)); gap:16px; }
+        .cell { min-width:0; margin:0; text-align:center; }
+        .gif-box,.item { width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; overflow:hidden; padding:0; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+        .gif-box img,.item img { display:block; width:100%; height:100%; object-fit:contain; }
+        .item { cursor:zoom-in; transition:transform .18s,box-shadow .18s; }
+        .item:hover { transform:translateY(-3px); box-shadow:0 8px 18px #0002; }
+        figcaption { padding-top:7px; color:var(--muted); font-size:12px; }
+        .lightbox { position:fixed; z-index:9999; inset:0; display:none; align-items:center; justify-content:center; padding:24px; background:#080a10eF; cursor:zoom-out; }
+        .lightbox.open { display:flex; }
+        .lightbox img { max-width:min(95vw,1100px); max-height:88vh; object-fit:contain; border-radius:8px; box-shadow:0 12px 50px #0008; }
+        .lightbox-close { position:absolute; top:16px; right:20px; width:42px; height:42px; border:0; border-radius:50%; color:#fff; background:#ffffff26; font-size:28px; cursor:pointer; }
+        button:focus-visible,input:focus-visible { outline:3px solid #8b85ff; outline-offset:3px; }
+        @media (max-width:600px) { .page{width:calc(100% - 18px);margin:10px auto}.topbar{padding:14px 16px}.panel{padding:10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vol{width:55px}.eq{display:none}.tabs{margin:8px 0;padding:10px 1px} }
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+    </style>
+</head>
+
+<body>
+
+  <div class="page">
 
     <header class="topbar">
       <div class="brand">Ziva</div>
@@ -713,3 +864,99 @@
 
     </main>
   </div>
+
+    <!-- Conteúdo da página aqui -->
+
+
+  <div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada" tabindex="-1">
+    <button class="lightbox-close" type="button" aria-label="Cerrar">&times;</button>
+    <img src="" alt="Imagen ampliada">
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+    const tabs = Array.from(document.querySelectorAll('.tab[role="tab"]'));
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+    function activateTab(tab, moveFocus = false) {
+      tabs.forEach((item, index) => {
+        const active = item === tab;
+        item.setAttribute('aria-selected', String(active));
+        item.tabIndex = active ? 0 : -1;
+        if (panels[index]) panels[index].hidden = !active;
+      });
+      if (moveFocus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateTab(tabs[next], true);
+      });
+    });
+    const initiallySelected = tabs.find(tab => tab.getAttribute('aria-selected') === 'true') || tabs[0];
+    if (initiallySelected) activateTab(initiallySelected);
+
+    const themeSwitch = document.getElementById('dark-mode-switch');
+    if (themeSwitch) {
+      themeSwitch.addEventListener('change', () => {
+        document.body.classList.toggle('dark-mode', themeSwitch.checked);
+      });
+    }
+
+    const audio = document.getElementById('audio-player');
+    const playButton = document.getElementById('play-btn');
+    const player = document.getElementById('music-player');
+    const volume = document.getElementById('volume-slider');
+    if (audio && playButton && player) {
+      audio.volume = volume ? Number(volume.value) : 0.5;
+      playButton.addEventListener('click', async () => {
+        if (audio.paused) {
+          try { await audio.play(); }
+          catch (error) { console.warn('No se pudo reproducir el audio:', error); }
+        } else audio.pause();
+      });
+      audio.addEventListener('play', () => {
+        player.classList.add('is-playing');
+        playButton.setAttribute('aria-label', 'Pausar música');
+      });
+      audio.addEventListener('pause', () => {
+        player.classList.remove('is-playing');
+        playButton.setAttribute('aria-label', 'Reproducir música');
+      });
+      if (volume) volume.addEventListener('input', () => { audio.volume = Number(volume.value); });
+    }
+
+    const lightbox = document.getElementById('image-lightbox');
+    const lightboxImage = lightbox && lightbox.querySelector('img');
+    const closeButton = lightbox && lightbox.querySelector('.lightbox-close');
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove('open');
+      if (lightboxImage) lightboxImage.src = '';
+    }
+    document.querySelectorAll('.item img').forEach(img => {
+      img.closest('button').addEventListener('click', () => {
+        if (!lightbox || !lightboxImage) return;
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt || 'Imagen ampliada';
+        lightbox.classList.add('open');
+        if (closeButton) closeButton.focus();
+      });
+    });
+    if (closeButton) closeButton.addEventListener('click', closeLightbox);
+    if (lightbox) lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+  })();
+  </script>
+
+</body>
+</html>
