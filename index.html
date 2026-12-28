@@ -12,7 +12,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Minha Página</title>
+    <title>Ziva - Galería</title>
 
     <style>
         /* Configurações globais */
@@ -176,8 +176,8 @@
           <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3z"></path></svg>
         </div>
         <div class="player-meta">
-          <span class="np">Now Playing</span>
-          <span class="song">Favorite Song</span>
+          <span class="np">Reproduciendo ahora</span>
+          <span class="song">Mi música</span>
         </div>
         <button class="play-btn" id="play-btn" type="button" aria-label="Reproducir música">
           <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
@@ -407,11 +407,11 @@
           <figure class="cell"><div class="gif-box"><img loading="lazy" src="192.gif" alt="GIF 192"></div><figcaption>GIF 192</figcaption></figure>
           <figure class="cell"><div class="gif-box"><img loading="lazy" src="193.gif" alt="GIF 193"></div><figcaption>GIF 193</figcaption></figure>
           <figure class="cell"><div class="gif-box"><img loading="lazy" src="194.gif" alt="GIF 194"></div><figcaption>GIF 194</figcaption></figure>
-          <figure class="cell"><div class="gif-box"><img loading="lazy" src="195.gif" alt="GIF 195"></div><figcaption>GIF 195</figcaption></figure>
-          <figure class="cell"><div class="gif-box"><img loading="lazy" src="196.gif" alt="GIF 195"></div><figcaption>GIF 196</figcaption></figure>
-          <figure class="cell"><div class="gif-box"><img loading="lazy" src="197.gif" alt="GIF 195"></div><figcaption>GIF 197</figcaption></figure>
-          <figure class="cell"><div class="gif-box"><img loading="lazy" src="198.gif" alt="GIF 195"></div><figcaption>GIF 198</figcaption></figure>
-          <figure class="cell"><div class="gif-box"><img loading="lazy" src="199.gif" alt="GIF 195"></div><figcaption>GIF 199</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="195.gif" alt="GIF 196"></div><figcaption>GIF 195</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="196.gif" alt="GIF 197"></div><figcaption>GIF 196</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="197.gif" alt="GIF 198"></div><figcaption>GIF 197</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="198.gif" alt="GIF 199"></div><figcaption>GIF 198</figcaption></figure>
+          <figure class="cell"><div class="gif-box"><img loading="lazy" src="199.gif" alt="GIF 200"></div><figcaption>GIF 199</figcaption></figure>
           <figure class="cell"><div class="gif-box"><img loading="lazy" src="200.gif" alt="GIF 195"></div><figcaption>GIF 200</figcaption></figure>
         </div>
       </section>
@@ -932,20 +932,28 @@
         player.classList.remove('is-playing');
         playButton.setAttribute('aria-label', 'Reproducir música');
       });
+      audio.addEventListener('ended', () => player.classList.remove('is-playing'));
+      audio.addEventListener('error', () => {
+        player.classList.remove('is-playing');
+        playButton.setAttribute('aria-label', 'Reproducir música');
+      });
       if (volume) volume.addEventListener('input', () => { audio.volume = Number(volume.value); });
     }
 
     const lightbox = document.getElementById('image-lightbox');
     const lightboxImage = lightbox && lightbox.querySelector('img');
     const closeButton = lightbox && lightbox.querySelector('.lightbox-close');
+    let lastOpenedImageButton = null;
     function closeLightbox() {
       if (!lightbox) return;
       lightbox.classList.remove('open');
       if (lightboxImage) lightboxImage.src = '';
+      if (lastOpenedImageButton) lastOpenedImageButton.focus();
     }
     document.querySelectorAll('.item img').forEach(img => {
-      img.closest('button').addEventListener('click', () => {
+      img.closest('button').addEventListener('click', event => {
         if (!lightbox || !lightboxImage) return;
+        lastOpenedImageButton = event.currentTarget;
         lightboxImage.src = img.currentSrc || img.src;
         lightboxImage.alt = img.alt || 'Imagen ampliada';
         lightbox.classList.add('open');
@@ -954,7 +962,7 @@
     });
     if (closeButton) closeButton.addEventListener('click', closeLightbox);
     if (lightbox) lightbox.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeLightbox(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && lightbox && lightbox.classList.contains('open')) closeLightbox(); });
   })();
   </script>
 
